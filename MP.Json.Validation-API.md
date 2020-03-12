@@ -11,13 +11,13 @@ The subschema uses a compressed format because a subschema can potentially have 
 The subschema has two private fields:
 
 1. A data field – which points to
-  a. an object, if the subschema has one keyword
-  b. an object array, if the subschema has more than one keyword
-  c. null if the object has no keywords
+   - an object, if the subschema has one keyword
+   - an object array, if the subschema has more than one keyword
+   - null if the object has no keywords
 2. A flags field – which consists of
-  a. keyword bits – one for each of >30 keywords except "type"
-  b. type bits – one for each of the 7 types (array, boolean, int, null, number, object, string) 
-  c. remaining bits – will probably be used to store hashcode to support fast deduplication
+   - keyword bits – one for each of >30 keywords except "type"
+   - type bits – one for each of the 7 types (array, boolean, int, null, number, object, string) 
+   - remaining bits – will probably be used to store hashcode to support fast deduplication
 
 The data field points to an array if there is more than one keyword.
 
