@@ -2,7 +2,7 @@
 
 A priority in designing the Schema class and validation interface is to minimize the differences from the Newtonsoft.Json.Schema interface, so that the new library can be a drop-in replacement with few changes needed.
 
-~[](images/mpschema-uml.png)
+![](images/mpschema-uml.png)
 
 ## Subschema Representation
 
