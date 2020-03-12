@@ -25,7 +25,7 @@ The data for a particular keyword is in the element whose index is the same as t
 
 The index can be efficiently computed by masking away lower order bits (flags & b-1) using a hardware PopCount function in .NET Core 3 or by using well-known bit-hacking routines. (See http://graphics.stanford.edu/~seander/bithacks.html#CountBitsSetParallel) The lowest order bit can be efficiently searched for by computing flags & -flags and can be efficiently cleared with a choice of either flags -= flags & -flags  or flags &= flags-1. 
 
-![](/images/subschema-uml.png)
+![](images/subschema-uml.png)
 
 Access to the data is handled by the functions:
 
