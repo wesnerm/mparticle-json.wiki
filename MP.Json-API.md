@@ -1,4 +1,4 @@
-#MPJson Object Model
+# MPJson Object Model
 
 ![](/images/mpjson-uml)
 
