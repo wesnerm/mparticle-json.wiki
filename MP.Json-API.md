@@ -1,6 +1,6 @@
 ## MPJson Object Model
 
-![](images/mpjson-uml.png)
+![](/images/mpjson-uml.png)
 
 MPJson is a lightweight struct wrapper over raw .NET objects. This is why it uses substantially less memory than Newtonsoft.Json and Manatee.Json.
 
