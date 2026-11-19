@@ -65,6 +65,7 @@ An invalid document produces one object per error:
 
 ## Notes
 
-* The library gives each `pattern` regex a 0.5 ms match timeout. In a fresh process, the first regex match also pays the cost of JIT-compiling the .NET regex engine, which can exceed that budget and report a spurious `TimeLimit` error (which also cancels validation). The CLI runs one throwaway regex match before validating to avoid this.
+* The library gives each `pattern` regex a 100 ms match timeout. A match that exceeds it is reported as a `TimeLimit` error, which also cancels the rest of that validation. The timeout only affects that one match: the pattern keeps working for later documents. (Limits below ~16 ms are not used because .NET measures regex timeouts with a clock that advances in ~15.6 ms steps on Windows, so short limits fire on matches that take microseconds.)
+* In a fresh process, the first regex match also pays the cost of JIT-compiling the .NET regex engine. The CLI runs one throwaway regex match before validating so that cost never counts against a real pattern's time budget.
 * The validator logic lives in `MP.Json.Cli.ValidatorCommand.Run(args, stdin, stdout, stderr)`, which the tests in `MP.Json.Test/Cli.Test` call directly.
 * The project is set up as a .NET tool (`PackAsTool`), so `dotnet pack MP.Json.Cli` produces a package that can be installed with `dotnet tool install`.
