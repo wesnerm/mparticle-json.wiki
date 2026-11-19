@@ -9,3 +9,7 @@ It includes an extremely lightweight JSON document object and an equally lightwe
 We built this library because other JSON Schema validation libraries did not perform fast enough and/or simply consumed too much memory. This library has been able to perform validation 1 to 2 orders of magnitude faster than other packages such as Newtonsoft.Json.Schema and Manatee.Json. The memory footprint of each schema is also a tenth or more of Newtonsoft.Json.Schema.
 
 MP.Json.Validation also conforms to the latest standards including Drafts 4, 6, 7 and 2019-09 of JsonSchema. It's been validated by industry-standard JSON and JSON Schema Test Suites.
+
+## Command-Line Validator
+
+`mpjson` (the `MP.Json.Cli` project) validates a JSON file or standard input against a schema and prints the errors as a JSON array. See [[Command-Line Validator|Command-Line-Validator]].
