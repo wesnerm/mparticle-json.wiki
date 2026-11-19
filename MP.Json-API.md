@@ -10,15 +10,15 @@ This table details the internal representation of an MPJson object.
 
 | Type     | Syntax           | Alternative Syntax | Internal Representation |
 |----------|------------------|--------------------|-------------------------|
-|Undefined | MPJson.Undefined |	default(MPJson)    |	(null)               |
-|Null	   |MPJson.Null       |                    | DBNull.Value            |
+|Undefined | MPJson.Undefined |                    | DBNull.Value            |
+|Null	   |MPJson.Null       | default(MPJson)    | (null)                  |
 |Boolean   | MPJson.True <br>  MPJson.False  |new Json(bool) | Boolean object|
 |Number	   |0	              |new Json(double)    | Double object           |
 |String	   |"string"	      |new Json(string)	   | String object           |
 |Array	   |MPJson.Array(1,2,3)|                   | object[]                |
 |Object	   |MPJson.Object("a", 1, "a", 2)| MPJson.Object(MPJson.Property("a", 1), MPJson.Property("b", 2)) | sorted KeyValuePair<string, object>[] |
 
-The default value for MPJson is 'MPJson.Null'. It can't be parsed from MPJson but can be used like a nullable to determine whether a Parse succeeded or whether an indexer returned a non-existed property value or element.
+The default value for MPJson, `default(MPJson)`, is `MPJson.Null`: a JSON null is stored as `null`. Undefined means "no value" and is stored as `DBNull.Value`. It is never produced by parsing JSON text, but it is returned when a parse fails (`TryParse`) and when an indexer asks for a property or element that does not exist, so `json["a"].IsUndefined` tells a missing property apart from one whose value is `null`. `HasValue` is true for every value except undefined, including `MPJson.Null`.
 
 Booleans, numbers, and strings have an implicit conversion to MPJson. (A null string converts to a MPJson.Null value).
 
